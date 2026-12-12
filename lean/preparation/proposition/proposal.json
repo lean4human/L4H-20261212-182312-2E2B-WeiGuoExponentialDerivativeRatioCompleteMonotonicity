@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "F_i(t)=(-1)^i\\frac{\\mathrm{d}^i}{\\mathrm{d}t^i}\\!\\left(\\frac{1}{e^t-1}\\right),",
+      "id": "signed-family-f",
+      "lean_fragment": "  let F (i : ℕ) (t : ℝ) : ℝ :=\n    (-1 : ℝ) ^ i * iteratedDeriv i (fun s : ℝ => 1 / (Real.exp s - 1)) t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "G_i(t)=(-1)^i\\frac{\\mathrm{d}^i}{\\mathrm{d}t^i}\\!\\left(\\frac{1}{1-e^{-t}}\\right).",
+      "id": "signed-family-g",
+      "lean_fragment": "  let G (i : ℕ) (t : ℝ) : ℝ :=\n    (-1 : ℝ) ^ i * iteratedDeriv i (fun s : ℝ => 1 / (1 - Real.exp (-s))) t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the consecutive ratios in both families.\n\n$$\n\\mathcal{F}_i(t)=\\frac{F_{i+1}(t)}{F_i(t)},\n\\qquad\n\\mathcal{G}_i(t)=\\frac{G_{i+1}(t)}{G_i(t)}.\n$$",
+      "id": "consecutive-ratios",
+      "lean_fragment": "    completelyMonotone (fun t => F (i + 1) t / F i t) ∧\n    completelyMonotone (fun t => G (i + 1) t / G i t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real-valued function $h$ is completely monotone on $(0,\\infty)$ if it has derivatives of every order there and satisfies",
+      "id": "smoothness",
+      "lean_fragment": "  let completelyMonotone (h : ℝ → ℝ) : Prop :=\n    ContDiffOn ℝ ⊤ h (Set.Ioi 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real-valued function $h$ is completely monotone on $(0,\\infty)$ if it has derivatives of every order there and satisfies\n\n$$\n(-1)^k h^{(k)}(t)\\ge 0\n\\qquad \\text{for every integer } k\\ge 0 \\text{ and every } t>0.\n$$",
+      "id": "alternating-derivatives",
+      "lean_fragment": "      ∀ (k : ℕ) (t : ℝ), 0 < t → 0 ≤ (-1 : ℝ) ^ k * iteratedDeriv k h t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are both $\\mathcal{F}_i$ and $\\mathcal{G}_i$ completely monotone on $(0,\\infty)$ for every nonnegative integer $i$?",
+      "id": "universal-conjecture",
+      "lean_fragment": "  ∀ i : ℕ,\n    completelyMonotone (fun t => F (i + 1) t / F i t) ∧\n    completelyMonotone (fun t => G (i + 1) t / G i t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cd300598eae9a4d1933fa7375e2cf5da13f22603",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture Twelve asks for complete monotonicity of both ratios at every nonnegative index. The recorded refutation finds a derivative order and a positive argument at which both ratios at index three violate the required sign.",
+      "credit": "Chun-Fu Wei and Bai-Ni Guo posed Conjecture Twelve and established decreasingness in their 2014 paper. Trureturing supplied the later formal refutation.",
+      "motivation": "Wei and Guo proved that both families of consecutive derivative ratios decrease on the positive real half-line. Their conjecture asks whether those ratios satisfy the alternating sign condition at every derivative order.",
+      "statement": "For every nonnegative integer $i$ and every real $t>0$, define the signed derivatives\n\n$$\nF_i(t)=(-1)^i\\frac{\\mathrm{d}^i}{\\mathrm{d}t^i}\\!\\left(\\frac{1}{e^t-1}\\right),\n\\qquad\nG_i(t)=(-1)^i\\frac{\\mathrm{d}^i}{\\mathrm{d}t^i}\\!\\left(\\frac{1}{1-e^{-t}}\\right).\n$$\n\nForm the consecutive ratios in both families.\n\n$$\n\\mathcal{F}_i(t)=\\frac{F_{i+1}(t)}{F_i(t)},\n\\qquad\n\\mathcal{G}_i(t)=\\frac{G_{i+1}(t)}{G_i(t)}.\n$$\n\nAre both $\\mathcal{F}_i$ and $\\mathcal{G}_i$ completely monotone on $(0,\\infty)$ for every nonnegative integer $i$?",
+      "title": "Wei–Guo Conjecture Twelve on complete monotonicity of consecutive derivative ratios"
+    },
+    "zh": {
+      "contribution": "猜想要求每个非负指标对应的两族比值都完全单调。已登记的否证在指标为三时找到同一个正实数和同一导数阶，使两族比值都违反所要求的符号条件。",
+      "credit": "Chun-Fu Wei 和 Bai-Ni Guo 在二零一四年的论文中提出猜想十二，并证明了两族比值的递减性。后来的形式化否证由 Trureturing 给出。",
+      "motivation": "魏和郭证明了两族相邻阶导数比值在正半轴上递减。他们进一步追问，两族比值的每一阶带交错符号的导数是否都非负。",
+      "statement": "对每个非负整数 $i$ 和每个实数 $t>0$，定义两族带符号的导数。\n\n$$\nF_i(t)=(-1)^i\\frac{\\mathrm{d}^i}{\\mathrm{d}t^i}\\!\\left(\\frac{1}{e^t-1}\\right),\n\\qquad\nG_i(t)=(-1)^i\\frac{\\mathrm{d}^i}{\\mathrm{d}t^i}\\!\\left(\\frac{1}{1-e^{-t}}\\right).\n$$\n\n分别取相邻项的比值。\n\n$$\n\\mathcal{F}_i(t)=\\frac{F_{i+1}(t)}{F_i(t)},\n\\qquad\n\\mathcal{G}_i(t)=\\frac{G_{i+1}(t)}{G_i(t)}.\n$$\n\n对于每个非负整数 $i$，$\\mathcal{F}_i$ 与 $\\mathcal{G}_i$ 是否都在 $(0,\\infty)$ 上完全单调？",
+      "title": "Wei–Guo 猜想十二中的相邻阶导数比值完全单调性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-182312-2E2B-WeiGuoExponentialDerivativeRatioCompleteMonotonicity",
+  "review_scope": {
+    "boundary_cases": "Both ratios are retained at index zero. The zeroth derivative is the ratio itself, and the endpoint zero is outside the positive interval.",
+    "correspondence": {
+      "conclusion": "The source requires complete monotonicity of both consecutive ratios at every index. The frozen target expresses the affirmative universal assertion.",
+      "correspondence": "The local signed derivative and quotient definitions implement the paper definitions. Smoothness and the nonnegative alternating derivative condition express complete monotonicity on the same open interval.",
+      "definitions": "Equation Six gives two families of signed derivatives of reciprocal exponential functions. Equation Ten takes both consecutive ratios, and Equation Twenty-Seven gives their polylogarithm form. Definition Four supplies smoothness and the sign condition.",
+      "hypotheses": "Each argument at which a sign is tested is a positive real number. The family index and derivative order range over the nonnegative integers. Both quotient denominators are positive on the interval.",
+      "reviewer": "site-review-57gQ1XJtnbTS2cqqBIv3lEp7n7jYj3d2QIuG3ymnBlA",
+      "scope": "The proposition covers the whole of Conjecture Twelve as posed by Wei and Guo in Section Five. The paper gives decreasingness and records the cases at indices zero and one as motivation for the general conjecture.",
+      "source_statement": "Conjecture Twelve of the Wiley version of record asks whether the two consecutive derivative ratios are completely monotone on the positive real half-line at every nonnegative index."
+    },
+    "dependencies": "The source definitions, quotients and sign conditions are anchored in the manuscript. The Lean target uses the corresponding Mathlib notions and local definitions.",
+    "domains": "The function variable and argument are real, the interval consists of strictly positive real numbers, and both order variables are natural numbers including zero.",
+    "nonvacuity": "The domain is inhabited. The strictly positive denominators follow from the positive exponential series for the first signed family and the relation between the two signed families.",
+    "preparer": "site-publication-cd300598eae9a4d1933fa7375e2cf5da13f22603",
+    "reviewer": "site-review-57gQ1XJtnbTS2cqqBIv3lEp7n7jYj3d2QIuG3ymnBlA",
+    "source_sha256": "6dddccd1c8e1e2ddc8d08c401b00154958c5f85a87c73ca8904f26af0ae43896",
+    "target_digest": "eaa296904dde7044b85767a71b8c26de1b140645cc58135ddd8295729f6de4b3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chun-Fu Wei",
+      "Bai-Ni Guo"
+    ],
+    "locator": "Section Five, Conjecture Twelve. Equation Six defines the signed derivative families, Equation Ten gives their consecutive ratios, and Equation Twenty-Seven expresses the same ratios via the polylogarithm. Section Two, Definition Four gives complete monotonicity.",
+    "path": "README.md",
+    "prior_credit": "Chun-Fu Wei and Bai-Ni Guo posed the conjecture and proved decreasingness of both ratio families. Trureturing later refuted the full conjecture by finding a negative alternating derivative in both families at index three.",
+    "revision": "cd300598eae9a4d1933fa7375e2cf5da13f22603",
+    "sha256": "6dddccd1c8e1e2ddc8d08c401b00154958c5f85a87c73ca8904f26af0ae43896"
+  },
+  "source_digest": "6dddccd1c8e1e2ddc8d08c401b00154958c5f85a87c73ca8904f26af0ae43896",
+  "sources": {
+    "README.md": {
+      "sha256": "6dddccd1c8e1e2ddc8d08c401b00154958c5f85a87c73ca8904f26af0ae43896"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let F (i : ℕ) (t : ℝ) : ℝ :=\n    (-1 : ℝ) ^ i * iteratedDeriv i (fun s : ℝ => 1 / (Real.exp s - 1)) t\n  let G (i : ℕ) (t : ℝ) : ℝ :=\n    (-1 : ℝ) ^ i * iteratedDeriv i (fun s : ℝ => 1 / (1 - Real.exp (-s))) t\n  let completelyMonotone (h : ℝ → ℝ) : Prop :=\n    ContDiffOn ℝ ⊤ h (Set.Ioi 0) ∧\n      ∀ (k : ℕ) (t : ℝ), 0 < t → 0 ≤ (-1 : ℝ) ^ k * iteratedDeriv k h t\n  ∀ i : ℕ,\n    completelyMonotone (fun t => F (i + 1) t / F i t) ∧\n    completelyMonotone (fun t => G (i + 1) t / G i t)\n",
+    "state": "preparing",
+    "target_digest": "eaa296904dde7044b85767a71b8c26de1b140645cc58135ddd8295729f6de4b3"
+  },
+  "target_id": "proposition"
+}

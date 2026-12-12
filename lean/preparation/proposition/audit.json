@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order zero leaves the original reciprocal with a positive sign. The singular endpoint at zero lies outside the required interval.",
+      "clause": "signed-family-f",
+      "conclusion": "The Lean definition implements Equation Six for the first family, including the alternating sign and the order of differentiation.",
+      "definitions": "The first signed family is the derivative of the reciprocal of the exponential minus one, multiplied by the sign determined by the parity of the order.",
+      "dependencies": "This fragment uses real exponentiation and iterated real differentiation from Mathlib, with the first base reciprocal specified in Equation Six.",
+      "hypotheses": "At a positive argument the exponential exceeds one, so the reciprocal has a positive denominator and is smooth locally.",
+      "nonvacuity": "The interval is inhabited, and the positive exponential series gives strictly positive signed derivatives of every permitted order.",
+      "quantifiers": "The family index ranges over nonnegative integers and its real argument ranges over the strictly positive numbers.",
+      "scope_and_credit": "This is the first signed family defined by Chun-Fu Wei and Bai-Ni Guo in Equation Six for use in their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order zero the second reciprocal exceeds the first by one. Differentiation removes that constant at positive orders. The argument zero is excluded.",
+      "clause": "signed-family-g",
+      "conclusion": "The Lean definition implements Equation Six for the second family with the negative argument inside the exponential.",
+      "definitions": "The base is the reciprocal of one minus the exponential of the negative argument. Its derivative of the selected order receives the same parity sign.",
+      "dependencies": "The real exponential and iterated derivative are supplied by Mathlib. The two reciprocals differ by a constant throughout the positive interval.",
+      "hypotheses": "At each positive argument the exponential of its negative lies between zero and one, so this reciprocal is smooth there.",
+      "nonvacuity": "At order zero the reciprocal is strictly positive. At every positive order the two signed families agree and give strictly positive values.",
+      "quantifiers": "The second family takes the same nonnegative integer index and positive real argument as the first family.",
+      "scope_and_credit": "Wei and Guo define this second family in Equation Six and retain it separately at order zero in their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both ratios retain their index zero denominators. At any allowed index the denominators are strictly positive away from the excluded endpoint.",
+      "clause": "consecutive-ratios",
+      "conclusion": "The two Lean ratio functions agree with the quotients in Equation Ten. Equation Twenty-Seven presents the same functions via polylogarithms.",
+      "definitions": "In both quotients the next signed order is the numerator and the current signed order is the denominator.",
+      "dependencies": "The quotients use both definitions from Equation Six. The corresponding polylogarithm representation applies to the same positive real arguments.",
+      "hypotheses": "The signed derivatives in both denominators are strictly positive on the required interval by the positive series for the first family and its relation to the second.",
+      "nonvacuity": "Every required quotient is genuine real division on the interval because its denominator is strictly positive.",
+      "quantifiers": "Both ratios are formed for each allowed index at each real argument in the positive interval.",
+      "scope_and_credit": "The ratio orientation and two families are those of Wei and Guo. Their Theorem Three establishes decreasingness of both ratios.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source and Target both restrict smoothness to the open half-line, whose excluded endpoint is zero.",
+      "clause": "smoothness",
+      "conclusion": "The ContDiffOn conjunct at the top differentiability index expresses existence of derivatives of all orders on this interval.",
+      "definitions": "Definition Four requires derivatives of all orders. On the open interval each derivative is continuous because the next derivative exists.",
+      "dependencies": "The smoothness notion is from Mathlib. The openness of the interval identifies ordinary derivatives there with derivatives of the restriction.",
+      "hypotheses": "Every positive point has an open neighborhood contained in the source interval. Both ratios are real-valued there.",
+      "nonvacuity": "The interval contains positive points, and both ratio functions have strictly positive denominators there.",
+      "quantifiers": "Smoothness is required throughout the open positive real half-line for each of the two ratio functions.",
+      "scope_and_credit": "This is the differentiability portion of Definition Four of Wei and Guo, which cites references four and five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero is the function itself with positive sign. The strict inequality on the argument excludes the endpoint zero.",
+      "clause": "alternating-derivatives",
+      "conclusion": "The source and the Lean inequality both require a nonnegative signed derivative. The Lean expression places zero on the left.",
+      "definitions": "The sign term is the iterated real derivative of the function multiplied by the alternating sign of the derivative order.",
+      "dependencies": "Mathlib supplies the iterated derivative. At each positive argument this reads as the derivative on the interval because the interval is open.",
+      "hypotheses": "Strict positivity of the argument is the antecedent of the inequality. The predicate also requires smoothness on the same interval.",
+      "nonvacuity": "The order and argument range includes order zero and every positive point. A negative signed derivative at an included point violates the clause.",
+      "quantifiers": "The inequality is required for every natural derivative order and each strictly positive real argument.",
+      "scope_and_credit": "This sign requirement comes from the standard complete monotonicity definition quoted by Wei and Guo in Definition Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is included, as is derivative order zero for both ratios. Their argument ranges over the open half-line.",
+      "clause": "universal-conjecture",
+      "conclusion": "The frozen target asserts both complete monotonicity conditions for every nonnegative index. The recorded formal refutation proves its negation.",
+      "definitions": "Each quotient is passed separately to the predicate that combines smoothness and the alternating derivative inequalities.",
+      "dependencies": "The assertion combines Equation Six, Equation Ten and Definition Four using Mathlib definitions. The later refutation is a separate declaration.",
+      "hypotheses": "The positivity restriction applies internally to the predicate for each ratio, and the index may be any nonnegative integer.",
+      "nonvacuity": "The index set and argument domain are inhabited. An included index with a negative signed derivative in either family suffices to refute the universal assertion.",
+      "quantifiers": "The universal natural number binder includes zero and each positive integer. Both ratio conditions must hold at the same index.",
+      "scope_and_credit": "Chun-Fu Wei and Bai-Ni Guo posed this universal conjecture in 2014. Trureturing later gave a formal refutation of that same assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4f84e9719988a5b7f4f2f99fde973ef3a017a8caccb930943de1678add22461f",
+  "repository": "lean4human/L4H-20261212-182312-2E2B-WeiGuoExponentialDerivativeRatioCompleteMonotonicity",
+  "reviewer_operation": "site-review-57gQ1XJtnbTS2cqqBIv3lEp7n7jYj3d2QIuG3ymnBlA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript clauses account for both signed derivative families and both quotients, differentiability to all orders, and nonnegative alternating derivatives at each natural order and positive point. The scope clause requires both properties at every natural index, covering the full claim of Conjecture Twelve. Equation Twenty-Seven provides an equivalent representation of the same ratios.",
+  "source_digest": "6dddccd1c8e1e2ddc8d08c401b00154958c5f85a87c73ca8904f26af0ae43896",
+  "target_id": "proposition"
+}
