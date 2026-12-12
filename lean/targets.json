@@ -24,6 +24,30 @@
           "value": "论文证明了两族指数函数导数比值的递减性。该猜想进一步问，每一阶带交错符号的导数是否都非负。"
         }
       },
+      "review": {
+        "boundary_cases": "Both ratios are retained at index zero. The zeroth derivative is the ratio itself, and the endpoint zero is outside the positive interval.",
+        "correspondence": {
+          "conclusion": "The source requires complete monotonicity of both consecutive ratios at every index. The frozen target expresses the affirmative universal assertion.",
+          "correspondence": "The local signed derivative and quotient definitions implement the paper definitions. Smoothness and the nonnegative alternating derivative condition express complete monotonicity on the same open interval.",
+          "definitions": "Equation Six gives two families of signed derivatives of reciprocal exponential functions. Equation Ten takes both consecutive ratios, and Equation Twenty-Seven gives their polylogarithm form. Definition Four supplies smoothness and the sign condition.",
+          "hypotheses": "Each argument at which a sign is tested is a positive real number. The family index and derivative order range over the nonnegative integers. Both quotient denominators are positive on the interval.",
+          "reviewer": "site-review-57gQ1XJtnbTS2cqqBIv3lEp7n7jYj3d2QIuG3ymnBlA",
+          "scope": "The proposition covers the whole of Conjecture Twelve as posed by Wei and Guo in Section Five. The paper gives decreasingness and records the cases at indices zero and one as motivation for the general conjecture.",
+          "source_statement": "Conjecture Twelve of the Wiley version of record asks whether the two consecutive derivative ratios are completely monotone on the positive real half-line at every nonnegative index."
+        },
+        "dependencies": "The source definitions, quotients and sign conditions are anchored in the manuscript. The Lean target uses the corresponding Mathlib notions and local definitions.",
+        "domains": "The function variable and argument are real, the interval consists of strictly positive real numbers, and both order variables are natural numbers including zero.",
+        "evidence": {
+          "audit_sha256": "b8159402d5df7e03b8e4cd8278d631340ee469822f83dca6311ccb8629e26cc6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4f84e9719988a5b7f4f2f99fde973ef3a017a8caccb930943de1678add22461f"
+        },
+        "nonvacuity": "The domain is inhabited. The strictly positive denominators follow from the positive exponential series for the first signed family and the relation between the two signed families.",
+        "preparer": "site-publication-cd300598eae9a4d1933fa7375e2cf5da13f22603",
+        "reviewer": "site-review-57gQ1XJtnbTS2cqqBIv3lEp7n7jYj3d2QIuG3ymnBlA",
+        "source_sha256": "6dddccd1c8e1e2ddc8d08c401b00154958c5f85a87c73ca8904f26af0ae43896",
+        "target_digest": "eaa296904dde7044b85767a71b8c26de1b140645cc58135ddd8295729f6de4b3"
+      },
       "source": {
         "authors": [
           "Chun-Fu Wei",
@@ -35,7 +59,7 @@
         "revision": "cd300598eae9a4d1933fa7375e2cf5da13f22603",
         "sha256": "6dddccd1c8e1e2ddc8d08c401b00154958c5f85a87c73ca8904f26af0ae43896"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eaa296904dde7044b85767a71b8c26de1b140645cc58135ddd8295729f6de4b3"
     }
   }
