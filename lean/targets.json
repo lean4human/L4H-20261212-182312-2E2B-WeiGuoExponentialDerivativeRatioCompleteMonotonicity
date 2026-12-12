@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-182312-2E2B-WeiGuoExponentialDerivativeRatioCompleteMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $i$ and every real $t>0$, define the signed derivatives\n\n$$\nF_i(t)=(-1)^i\\frac{\\mathrm{d}^i}{\\mathrm{d}t^i}\\!\\left(\\frac{1}{e^t-1}\\right),\n\\qquad\nG_i(t)=(-1)^i\\frac{\\mathrm{d}^i}{\\mathrm{d}t^i}\\!\\left(\\frac{1}{1-e^{-t}}\\right).\n$$\n\nForm the consecutive ratios in both families.\n\n$$\n\\mathcal{F}_i(t)=\\frac{F_{i+1}(t)}{F_i(t)},\n\\qquad\n\\mathcal{G}_i(t)=\\frac{G_{i+1}(t)}{G_i(t)}.\n$$\n\nAre both $\\mathcal{F}_i$ and $\\mathcal{G}_i$ completely monotone on $(0,\\infty)$ for every nonnegative integer $i$?",
+          "title": "Wei–Guo Conjecture Twelve on complete monotonicity of consecutive derivative ratios",
+          "value": "The conjecture asks whether the proved decreasingness of both families of exponential derivative ratios extends to all alternating derivative inequalities."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $i$ 和每个实数 $t>0$，定义两族带符号的导数。\n\n$$\nF_i(t)=(-1)^i\\frac{\\mathrm{d}^i}{\\mathrm{d}t^i}\\!\\left(\\frac{1}{e^t-1}\\right),\n\\qquad\nG_i(t)=(-1)^i\\frac{\\mathrm{d}^i}{\\mathrm{d}t^i}\\!\\left(\\frac{1}{1-e^{-t}}\\right).\n$$\n\n分别取相邻项的比值。\n\n$$\n\\mathcal{F}_i(t)=\\frac{F_{i+1}(t)}{F_i(t)},\n\\qquad\n\\mathcal{G}_i(t)=\\frac{G_{i+1}(t)}{G_i(t)}.\n$$\n\n对于每个非负整数 $i$，$\\mathcal{F}_i$ 与 $\\mathcal{G}_i$ 是否都在 $(0,\\infty)$ 上完全单调？",
+          "title": "Wei–Guo 猜想十二中的相邻阶导数比值完全单调性",
+          "value": "论文证明了两族指数函数导数比值的递减性。该猜想进一步问，每一阶带交错符号的导数是否都非负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chun-Fu Wei",
+          "Bai-Ni Guo"
+        ],
+        "locator": "Section Five, Conjecture Twelve. Equation Six defines the signed derivative families, Equation Ten gives their consecutive ratios, and Equation Twenty-Seven expresses the same ratios via the polylogarithm. Section Two, Definition Four gives complete monotonicity.",
+        "path": "README.md",
+        "prior_credit": "Chun-Fu Wei and Bai-Ni Guo posed the conjecture and proved decreasingness of both ratio families. Trureturing later refuted the full conjecture by finding a negative alternating derivative in both families at index three.",
+        "revision": "cd300598eae9a4d1933fa7375e2cf5da13f22603",
+        "sha256": "6dddccd1c8e1e2ddc8d08c401b00154958c5f85a87c73ca8904f26af0ae43896"
+      },
+      "state": "preparing",
+      "target_digest": "eaa296904dde7044b85767a71b8c26de1b140645cc58135ddd8295729f6de4b3"
+    }
+  }
 }
